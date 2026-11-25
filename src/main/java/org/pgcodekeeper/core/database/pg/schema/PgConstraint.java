@@ -20,6 +20,7 @@
 package org.pgcodekeeper.core.database.pg.schema;
 
 import org.pgcodekeeper.core.database.api.schema.*;
+import org.pgcodekeeper.core.database.pg.jdbc.PgSupportedVersion;
 import org.pgcodekeeper.core.hasher.Hasher;
 import org.pgcodekeeper.core.script.SQLScript;
 import org.pgcodekeeper.core.settings.ISettings;
@@ -116,9 +117,16 @@ public abstract class PgConstraint extends PgAbstractStatement implements IConst
         if (!settings.isGenerateConstraintNotValid()) {
             return false;
         }
+
+        // partition tables allowed since PostgreSQL 18
+        if (checkSyntaxVersion(settings, PgSupportedVersion.VERSION_18)) {
+            return true;
+        }
+
         if (parent instanceof PgPartitionTable) {
             return false;
         }
+
         return parent instanceof PgAbstractRegularTable regTable && regTable.getPartitionBy() == null;
     }
 

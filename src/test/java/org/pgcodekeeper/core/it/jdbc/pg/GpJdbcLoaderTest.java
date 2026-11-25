@@ -19,13 +19,17 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.pgcodekeeper.core.settings.CoreSettings;
 
-class Gp6JdbcLoaderTest extends AbstractPgGpJdbcLoaderTest {
+class GpJdbcLoaderTest extends AbstractPgGpJdbcLoaderTest {
 
     @ParameterizedTest
     @CsvSource({
             "dump_test, GP_6",
             "operator, GP_6",
             "view, GP_6",
+            "dump_test, GP_7",
+            "operator, GP_7",
+            "statistics, GP_7",
+            "view, GP_7",
     })
     void jdbcLoaderTest(String fileName, String contTypeName) throws Exception {
         var settings = new CoreSettings();

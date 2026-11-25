@@ -1,5 +1,3 @@
-SET search_path = pg_catalog;
-
 CREATE TABLE public.user_code_some_long_table_name (
     some_long_column_name_for_some_long_table_name integer CONSTRAINT con1 NOT NULL,
     f2 text
