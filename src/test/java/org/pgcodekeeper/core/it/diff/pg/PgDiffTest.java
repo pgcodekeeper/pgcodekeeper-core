@@ -737,9 +737,12 @@ class PgDiffTest {
         "alter_operator_equals_dbv, VERSION_17",
         "alter_column_generated_expr_dbv, VERSION_16",
         "alter_column_generated_expr_dbv, VERSION_17",
+        "add_partition_check, VERSION_16",
+        "add_partition_check, VERSION_18",
     })
     void actualVersionSyntaxTest(String fileNameTemplate, String version) throws IOException, InterruptedException {
         var settings = new CoreSettings();
+        settings.setGenerateConstraintNotValid(true);
         settings.setActualVersionSyntax(true);
         settings.setVersion(PgSupportedVersion.valueOf(version));
         String script = getScript(databaseProvider, fileNameTemplate, settings, PgDiffTest.class);

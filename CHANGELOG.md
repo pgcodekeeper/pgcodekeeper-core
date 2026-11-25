@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
+- Added `NOT VALID` syntax for PostgreSQL 18+ partition table constraints when the setting `Use current database version syntax to generate migration script` is enabled.
+
 ### Fixed
 
 ## [15.5.0] - 2026-11-18
