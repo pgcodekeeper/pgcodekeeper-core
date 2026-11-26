@@ -354,6 +354,15 @@ public class MsColumn extends MsAbstractStatement implements IColumn {
         script.addStatement(sb);
     }
 
+    @Override
+    public ObjectLocation getLocation() {
+        ObjectLocation location = meta.getLocation();
+        if (location == null) {
+            location = parent.getLocation();
+        }
+        return location;
+    }
+
     public void setSparse(final boolean isSparse) {
         this.isSparse = isSparse;
         resetHash();
@@ -452,6 +461,7 @@ public class MsColumn extends MsAbstractStatement implements IColumn {
         return ((MsTable) parent).getAlterTable();
     }
 
+    @Override
     public String getType() {
         return type;
     }

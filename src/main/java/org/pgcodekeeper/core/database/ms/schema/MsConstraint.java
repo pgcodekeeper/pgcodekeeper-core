@@ -112,6 +112,15 @@ public abstract class MsConstraint extends MsAbstractStatement implements IConst
         sb.append(getParent().getQualifiedName());
     }
 
+    @Override
+    public ObjectLocation getLocation() {
+        ObjectLocation location = meta.getLocation();
+        if (location == null) {
+            location = parent.getLocation();
+        }
+        return location;
+    }
+
     protected abstract boolean compareUnalterable(MsConstraint newConstr);
 
     protected abstract MsConstraint getConstraintCopy();
