@@ -502,8 +502,9 @@ public abstract class AbstractStatement implements IStatement, IHashable {
     }
 
     protected boolean checkSyntaxVersion(ISettings settings, ISupportedVersion version) {
-        return null != settings 
+        return null != settings
                 && settings.isUseActualVersionSyntax()
+                && settings.getVersion() != null
                 && version.isLE(settings.getVersion().getVersion());
     }
 
