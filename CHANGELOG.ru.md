@@ -11,6 +11,12 @@
 
 ### Изменено
 
+### Исправлено
+
+## [15.6.0] - 2026-11-26
+
+### Изменено
+
 - Добавлен синтаксис NOT VALID для ограничений партиционных таблиц PostgreSQL 18+ при включенной настройке `Использовать синтаксис текущей версии базы данных для генерации скрипта миграции`.
 - Обновлены библиотечные зависимости.
 
@@ -2630,7 +2636,8 @@
 
 - Добавлен парсинг ORDER BY для агрегатных функции.
 
-[Новое]: https://github.com/pgcodekeeper/pgcodekeeper-core/compare/v15.5.0...HEAD
+[Новое]: https://github.com/pgcodekeeper/pgcodekeeper-core/compare/v15.6.0...HEAD
+[15.6.0]: https://github.com/pgcodekeeper/pgcodekeeper-core/compare/v15.5.0...v15.6.0
 [15.5.0]: https://github.com/pgcodekeeper/pgcodekeeper-core/compare/v15.4.0...v15.5.0
 [15.4.0]: https://github.com/pgcodekeeper/pgcodekeeper-core/compare/v15.3.0...v15.4.0
 [15.3.0]: https://github.com/pgcodekeeper/pgcodekeeper-core/compare/v15.2.0...v15.3.0
