@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Files from the OVERRIDES directory no longer override the privileges of library objects with the "ignore privileges" option enabled.
+
 ## [15.5.0] - 2026-11-18
 
 ### Changed

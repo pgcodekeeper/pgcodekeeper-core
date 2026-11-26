@@ -350,6 +350,11 @@ public abstract class AbstractProjectLoader<T extends IDatabase> extends Abstrac
             iterator.remove();
 
             AbstractStatement st = entry.getKey();
+            if (st.isIgnorePrivileges()) {
+                // libraries with "ignore privileges"
+                continue;
+            }
+
             StatementOverride override = entry.getValue();
             if (override.getOwner() != null) {
                 st.setOwner(override.getOwner());
