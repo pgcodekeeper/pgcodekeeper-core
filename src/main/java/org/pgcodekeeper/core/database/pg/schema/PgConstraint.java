@@ -188,6 +188,15 @@ public abstract class PgConstraint extends PgAbstractStatement implements IConst
         return getColumns().contains(name);
     }
 
+    @Override
+    public ObjectLocation getLocation() {
+        ObjectLocation location = meta.getLocation();
+        if (location == null) {
+            location = parent.getLocation();
+        }
+        return location;
+    }
+
     protected abstract String getErrorCode();
 
     protected abstract PgConstraint getConstraintCopy();
