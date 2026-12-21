@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Fixed an error when loading a schema file.
+
 ## [15.6.1] - 2026-11-26
 
 ### Fixed

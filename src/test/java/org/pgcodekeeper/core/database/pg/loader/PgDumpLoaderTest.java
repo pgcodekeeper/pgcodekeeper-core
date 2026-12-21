@@ -18,12 +18,14 @@ package org.pgcodekeeper.core.database.pg.loader;
 
 import org.junit.jupiter.api.Test;
 import org.pgcodekeeper.core.TestUtils;
+import org.pgcodekeeper.core.database.api.parser.ParserListenerMode;
 import org.pgcodekeeper.core.database.pg.PgDatabaseProvider;
 import org.pgcodekeeper.core.settings.CoreSettings;
 
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PgDumpLoaderTest {
@@ -37,5 +39,29 @@ class PgDumpLoaderTest {
         var db = l.load();
         assertFalse(l.getErrors().isEmpty());
         assertTrue(db.getAnalysisLaunchers().isEmpty());
+    }
+
+    @Test
+    void createSchemaSingleModeTest() throws IOException, InterruptedException {
+        String resource = "create_schema.sql";
+        var settings = new CoreSettings();
+        var l = new PgDatabaseProvider().getDumpLoader(TestUtils.getFilePath(resource, getClass()), settings);
+        l.setMode(ParserListenerMode.SINGLE);
+        var db = l.load();
+        TestUtils.assertErrors(l.getErrors());
+        assertNotNull(db.getSchema("test"));
+    }
+
+    @Test
+    void createTableSingleModeTest() throws IOException, InterruptedException {
+        String resource = "create_table.sql";
+        var settings = new CoreSettings();
+        var l = new PgDatabaseProvider().getDumpLoader(TestUtils.getFilePath(resource, getClass()), settings);
+        l.setMode(ParserListenerMode.SINGLE);
+        var db = l.load();
+        TestUtils.assertErrors(l.getErrors());
+        var schema = db.getSchema("test");
+        assertNotNull(schema);
+        assertNotNull(schema.getTable("t1"));
     }
 }
