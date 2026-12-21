@@ -469,9 +469,11 @@ public abstract class ParserAbstract<S extends IDatabase> {
         }
 
         if (ParserListenerMode.SINGLE == parserMode) {
-            var schema = getSafe(IDatabase::getSchema, db, nameCtx);
-            setLocation(schema, nameCtx);
-            return schema;
+            var schema = db.getSchema(nameCtx.getText());
+            if (schema != null) {
+                setLocation(schema, nameCtx);
+                return schema;
+            }
         }
 
         ISchema schema = createSchema(name);
