@@ -24,6 +24,7 @@ import java.util.ListIterator;
 import org.pgcodekeeper.core.database.api.schema.ArgMode;
 import org.pgcodekeeper.core.database.api.schema.DbObjType;
 import org.pgcodekeeper.core.database.api.schema.IDatabase;
+import org.pgcodekeeper.core.database.api.schema.IFunction;
 import org.pgcodekeeper.core.database.api.schema.ISchema;
 import org.pgcodekeeper.core.database.api.schema.ObjectReference;
 import org.pgcodekeeper.core.database.base.jdbc.QueryBuilder;
@@ -475,7 +476,7 @@ public final class PgFunctionsReader extends PgAbstractSearchPathJdbcReader {
             if ("t".equals(aMode) && argName != null) {
                 String type = returnType.getFullName();
                 sb.append(PgDiffUtils.getQuotedName(argName)).append(" ")
-                        .append(type).append(", ");
+                        .append(type).append(IFunction.RETURNS_TABLE_DELIMITER);
                 f.addReturnsColumn(argNames[i], type);
                 continue;
             }
@@ -495,7 +496,7 @@ public final class PgFunctionsReader extends PgAbstractSearchPathJdbcReader {
         if (DbObjType.FUNCTION == f.getStatementType() || DbObjType.AGGREGATE == f.getStatementType()) {
             // RETURN TYPE
             if (!sb.isEmpty()) {
-                sb.setLength(sb.length() - 2);
+                sb.setLength(sb.length() - IFunction.RETURNS_TABLE_DELIMITER.length());
                 f.setReturns("TABLE(" + sb + ")");
             } else {
                 PgJdbcType returnType = loader.getCachedTypeByOid(res.getLong("prorettype"));

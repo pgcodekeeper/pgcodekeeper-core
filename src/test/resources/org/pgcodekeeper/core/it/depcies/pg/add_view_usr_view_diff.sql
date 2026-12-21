@@ -7,7 +7,8 @@ CREATE TABLE public.t1 (
 
 -- DEPCY: This FUNCTION f2 is a dependency of VIEW: public.test
 
-CREATE OR REPLACE FUNCTION public.f2() RETURNS integer
+CREATE OR REPLACE FUNCTION public.f2()
+    RETURNS integer
     LANGUAGE sql
     AS $$ select 15 as q LIMIT 1 $$;
 
@@ -31,7 +32,10 @@ CREATE TABLE public.t2 (
 
 -- DEPCY: This FUNCTION f1 is a dependency of VIEW: public.test
 
-CREATE OR REPLACE FUNCTION public.f1(p1 text, p2 integer) RETURNS integer
+CREATE OR REPLACE FUNCTION public.f1(
+  p1 text,
+  p2 integer)
+    RETURNS integer
     LANGUAGE sql
     AS $_$ select $2 LIMIT 1 $_$;
 

@@ -22,6 +22,10 @@ import java.util.*;
  * Provides access to function arguments, return types, and return columns.
  */
 public interface IFunction extends ISearchPath {
+
+    String ARGUMENT_DELIMITER = "\n  ";
+    String RETURNS_TABLE_DELIMITER = ",\n                  ";
+
     /**
      * Gets the return type of this function.
      *

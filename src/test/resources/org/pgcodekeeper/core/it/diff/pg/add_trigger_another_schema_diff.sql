@@ -1,6 +1,7 @@
 SET search_path = pg_catalog;
 
-CREATE OR REPLACE FUNCTION another_triggers.test_table_trigger_another() RETURNS trigger
+CREATE OR REPLACE FUNCTION another_triggers.test_table_trigger_another()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 begin

@@ -2,7 +2,8 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION f2 is a dependency of COLUMN: public.t1.id
 
-CREATE OR REPLACE FUNCTION public.f2() RETURNS integer
+CREATE OR REPLACE FUNCTION public.f2()
+    RETURNS integer
     LANGUAGE plpgsql
     AS $$
 BEGIN
@@ -12,7 +13,8 @@ $$;
 
 -- DEPCY: This FUNCTION f1 is a dependency of COLUMN: public.t1.id
 
-CREATE OR REPLACE FUNCTION public.f1() RETURNS integer
+CREATE OR REPLACE FUNCTION public.f1()
+    RETURNS integer
     LANGUAGE plpgsql
     AS $$
 BEGIN

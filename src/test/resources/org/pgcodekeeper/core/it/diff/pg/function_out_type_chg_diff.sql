@@ -2,7 +2,10 @@ SET search_path = pg_catalog;
 
 DROP FUNCTION public.test(OUT p1 integer, OUT p2 text);
 
-CREATE OR REPLACE FUNCTION public.test(OUT p1 bigint, OUT p2 text) RETURNS SETOF record
+CREATE OR REPLACE FUNCTION public.test(
+  OUT p1 bigint,
+  OUT p2 text)
+    RETURNS SETOF record
     LANGUAGE plpgsql
     AS $$begin null; end;$$;
 

@@ -7,7 +7,9 @@ ALTER TYPE public.testtt OWNER TO madej;
 
 CREATE SCHEMA "``54'253-=9!@#$%^&*()__<>?:""{}[];',./";
 
-CREATE FUNCTION "``54'253-=9!@#$%^&*()__<>?:""{}[];',./".".x"".""""."(integer) RETURNS boolean
+CREATE FUNCTION "``54'253-=9!@#$%^&*()__<>?:""{}[];',./".".x"".""""."(
+  integer)
+    RETURNS boolean
     AS $_$
 declare
 begin

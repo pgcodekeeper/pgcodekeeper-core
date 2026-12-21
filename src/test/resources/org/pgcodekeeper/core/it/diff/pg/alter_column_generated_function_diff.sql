@@ -7,7 +7,9 @@ ALTER TABLE ONLY test.message
 
 DROP FUNCTION test.mess_number(p_id_message integer);
 
-CREATE OR REPLACE FUNCTION test.mess_number2(p_id_message integer) RETURNS character varying
+CREATE OR REPLACE FUNCTION test.mess_number2(
+  p_id_message integer)
+    RETURNS character varying
     LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
 	select p_id_message::varchar(10); 

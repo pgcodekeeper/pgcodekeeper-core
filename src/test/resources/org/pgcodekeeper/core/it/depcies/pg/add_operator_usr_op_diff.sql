@@ -2,7 +2,10 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION compare is a dependency of OPERATOR: public.>(integer, integer)
 
-CREATE OR REPLACE FUNCTION public.compare(integer, integer) RETURNS integer
+CREATE OR REPLACE FUNCTION public.compare(
+  integer,
+  integer)
+    RETURNS integer
     LANGUAGE sql IMMUTABLE
     AS $_$
     SELECT CASE WHEN $1 <= $2 THEN $1

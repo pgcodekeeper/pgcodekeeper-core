@@ -13,7 +13,9 @@ CREATE VIEW public.v1 AS
 
 ALTER VIEW public.v1 OWNER TO khazieva_gr;
 
-CREATE OR REPLACE FUNCTION public.function_contract(_id integer) RETURNS TABLE(id integer)
+CREATE OR REPLACE FUNCTION public.function_contract(
+  _id integer)
+    RETURNS TABLE(id integer)
     LANGUAGE sql SECURITY DEFINER
     AS $$
 select col1 from public.v1;

@@ -2,7 +2,8 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION func1 is a dependency of FUNCTION: public.func()
 
-CREATE OR REPLACE FUNCTION public.func1() RETURNS bigint
+CREATE OR REPLACE FUNCTION public.func1()
+    RETURNS bigint
     LANGUAGE plpgsql
     AS $$ begin
     SELECT 1;
@@ -20,7 +21,8 @@ CREATE TABLE public.target (
 	t3 integer
 );
 
-CREATE OR REPLACE FUNCTION public.func() RETURNS setof text
+CREATE OR REPLACE FUNCTION public.func()
+    RETURNS setof text
     LANGUAGE plpgsql
     AS $$
 BEGIN

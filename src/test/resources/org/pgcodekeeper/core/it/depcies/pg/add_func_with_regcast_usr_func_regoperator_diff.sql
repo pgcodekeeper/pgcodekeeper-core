@@ -2,7 +2,10 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION nonull_append_strings is a dependency of FUNCTION: public.f_regoperator(integer)
 
-CREATE OR REPLACE FUNCTION public.nonull_append_strings(text, text) RETURNS boolean
+CREATE OR REPLACE FUNCTION public.nonull_append_strings(
+  text,
+  text)
+    RETURNS boolean
     LANGUAGE sql IMMUTABLE
     AS $_$
     SELECT CASE WHEN $1 IS NULL THEN FALSE
@@ -19,6 +22,8 @@ CREATE OPERATOR public.||== (
 	RIGHTARG = text
 );
 
-CREATE OR REPLACE FUNCTION public.f_regoperator(x integer) RETURNS text
+CREATE OR REPLACE FUNCTION public.f_regoperator(
+  x integer)
+    RETURNS text
     LANGUAGE sql
     AS $$ select 1; SELECT ('public.||==(text, text)'::regoperator)::text AS text;$$;

@@ -2,7 +2,8 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION foo is a dependency of VIEW: public.v5
 
-CREATE OR REPLACE FUNCTION public.foo() RETURNS SETOF record
+CREATE OR REPLACE FUNCTION public.foo()
+    RETURNS SETOF record
     LANGUAGE sql
     AS $$SELECT 1::int,2::int,'A'::text;$$;
 

@@ -1,4 +1,6 @@
-CREATE FUNCTION public.test_fnc(arg character varying) RETURNS boolean
+CREATE FUNCTION public.test_fnc(
+  arg character varying)
+    RETURNS boolean
     LANGUAGE plpgsql
     AS $$BEGIN
 RETURN true;
@@ -9,7 +11,8 @@ ALTER FUNCTION public.test_fnc(arg character varying) OWNER TO fordfrog;
 
 COMMENT ON FUNCTION public.test_fnc(arg character varying) IS 'test function';
 
-CREATE FUNCTION public.trigger_fnc() RETURNS trigger
+CREATE FUNCTION public.trigger_fnc()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$begin
 end;$$;

@@ -7,7 +7,10 @@ ALTER TABLE ONLY public.tbl
 
 DROP FUNCTION public.f(s integer, k integer);
 
-CREATE OR REPLACE FUNCTION public.f(s integer, k text = 'qwerty'::text) RETURNS integer
+CREATE OR REPLACE FUNCTION public.f(
+  s integer,
+  k text = 'qwerty'::text)
+    RETURNS integer
     LANGUAGE sql
     AS $$ SELECT 1111; $$;
 

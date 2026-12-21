@@ -40,7 +40,8 @@ CREATE TABLE public.t3 (
 	c1 integer
 );
 
-CREATE OR REPLACE FUNCTION public.f1() RETURNS setof text
+CREATE OR REPLACE FUNCTION public.f1()
+    RETURNS setof text
     LANGUAGE plpgsql
     AS $_$
 DECLARE

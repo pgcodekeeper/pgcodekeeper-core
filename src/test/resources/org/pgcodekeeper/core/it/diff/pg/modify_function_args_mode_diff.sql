@@ -2,7 +2,12 @@ SET search_path = pg_catalog;
 
 DROP FUNCTION public.fn_plpgsqltestout(param_subject text, subject_scramble text, INOUT subject_char text, OUT subject_char_out text);
 
-CREATE OR REPLACE FUNCTION public.fn_plpgsqltestout(param_subject text, INOUT subject_scramble text, INOUT subject_char text, OUT subject_char_out text) RETURNS record
+CREATE OR REPLACE FUNCTION public.fn_plpgsqltestout(
+  param_subject text,
+  INOUT subject_scramble text,
+  INOUT subject_char text,
+  OUT subject_char_out text)
+    RETURNS record
     LANGUAGE plpgsql
     AS $_$
 BEGIN

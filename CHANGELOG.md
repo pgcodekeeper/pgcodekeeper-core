@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
+- Changed code generation for arguments and return types of functions and procedures in PostgreSQL. 
+
 ### Fixed
 
 - Fixed an error when loading a schema file.

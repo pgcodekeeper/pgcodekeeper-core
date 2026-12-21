@@ -1,6 +1,7 @@
 SET search_path = pg_catalog;
 
-CREATE OR REPLACE FUNCTION public.notify_change() RETURNS trigger
+CREATE OR REPLACE FUNCTION public.notify_change()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 BEGIN

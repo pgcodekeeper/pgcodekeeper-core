@@ -30,6 +30,8 @@ import org.pgcodekeeper.core.script.SQLScript;
  */
 public abstract class PgAbstractFunction extends PgAbstractStatement implements IFunction {
 
+    private static final String NEW_LINE = "\n    ";
+
     /**
      * Constant representing "FROM CURRENT" configuration value for function parameters
      */
@@ -110,11 +112,11 @@ public abstract class PgAbstractFunction extends PgAbstractStatement implements 
         sbSQL.append(quote(getSchemaName())).append('.');
         appendFunctionSignature(sbSQL, true, true);
         if (getReturns() != null) {
-            sbSQL.append(' ');
+            sbSQL.append(NEW_LINE);
             sbSQL.append("RETURNS ");
             sbSQL.append(getReturns());
         }
-        sbSQL.append("\n    ");
+        sbSQL.append(NEW_LINE);
 
         if (language != null) {
             sbSQL.append("LANGUAGE ").append(quote(language));
@@ -184,7 +186,7 @@ public abstract class PgAbstractFunction extends PgAbstractStatement implements 
             }
         }
 
-        sbSQL.append("\n    ");
+        sbSQL.append(NEW_LINE);
         if (!inStatementBody) {
             sbSQL.append("AS ");
         }
@@ -206,14 +208,19 @@ public abstract class PgAbstractFunction extends PgAbstractStatement implements 
             return sb.append(signatureCache);
         }
         final int sigStart = sb.length();
-
+        boolean needFormat = includeDefaultValues && includeArgNames;
         sb.append(quote(name)).append('(');
         boolean addComma = false;
         for (final var argument : arguments) {
             if (!includeArgNames && ArgMode.OUT == argument.getMode()) {
                 continue;
             }
-            if (addComma) {
+            if (needFormat) {
+                if (addComma) {
+                    sb.append(",");
+                }
+                sb.append(ARGUMENT_DELIMITER);
+            } else if (addComma) {
                 sb.append(", ");
             }
             argument.appendDeclaration(sb, includeDefaultValues, includeArgNames, getQuoter());

@@ -8,7 +8,9 @@ INSERT INTO tbl VALUES (111);
 INSERT INTO tbl VALUES (222);
 $$;
 
-CREATE OR REPLACE PROCEDURE public.insert_data(a integer, b integer)
+CREATE OR REPLACE PROCEDURE public.insert_data(
+  a integer,
+  b integer)
     LANGUAGE sql
     SET "DateStyle" TO 'postgres, dmy'
     AS $$

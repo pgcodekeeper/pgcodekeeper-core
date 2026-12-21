@@ -2,7 +2,10 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION func_3 is a dependency of FUNCTION: public.func_1(jsonb)
 
-CREATE OR REPLACE FUNCTION public.func_3(_first integer, _second integer) RETURNS Integer
+CREATE OR REPLACE FUNCTION public.func_3(
+  _first integer,
+  _second integer)
+    RETURNS Integer
     LANGUAGE plpgsql SECURITY DEFINER
     AS $$
 BEGIN
@@ -12,7 +15,10 @@ $$;
 
 -- DEPCY: This FUNCTION func_2 is a dependency of FUNCTION: public.func_1(jsonb)
 
-CREATE OR REPLACE FUNCTION public.func_2(_first integer, _second text) RETURNS Integer
+CREATE OR REPLACE FUNCTION public.func_2(
+  _first integer,
+  _second text)
+    RETURNS Integer
     LANGUAGE plpgsql SECURITY DEFINER
     AS $$
 BEGIN
@@ -20,7 +26,9 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.func_1(_two jsonb) RETURNS void
+CREATE OR REPLACE FUNCTION public.func_1(
+  _two jsonb)
+    RETURNS void
     LANGUAGE plpgsql SECURITY DEFINER
     AS $$
 DECLARE

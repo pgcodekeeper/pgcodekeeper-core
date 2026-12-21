@@ -6,13 +6,16 @@ CREATE SCHEMA test;
 
 -- DEPCY: This FUNCTION goo is a dependency of VIEW: public.v2
 
-CREATE OR REPLACE FUNCTION public.goo(x integer) RETURNS SETOF record
+CREATE OR REPLACE FUNCTION public.goo(
+  x integer)
+    RETURNS SETOF record
     LANGUAGE sql
     AS $$SELECT 1::int,x,'A'::text;$$;
 
 -- DEPCY: This FUNCTION foo is a dependency of VIEW: public.v2
 
-CREATE OR REPLACE FUNCTION public.foo() RETURNS SETOF record
+CREATE OR REPLACE FUNCTION public.foo()
+    RETURNS SETOF record
     LANGUAGE sql
     AS $$SELECT 1::int,2::int,'A'::text;$$;
 

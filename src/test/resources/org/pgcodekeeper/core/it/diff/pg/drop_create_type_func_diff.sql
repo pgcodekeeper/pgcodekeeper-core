@@ -13,7 +13,10 @@ CREATE TYPE public.typ_range AS RANGE (
 
 ALTER TYPE public.typ_range OWNER TO botov_av;
 
-CREATE OR REPLACE FUNCTION public.add(public.typ_range, integer) RETURNS integer
+CREATE OR REPLACE FUNCTION public.add(
+  public.typ_range,
+  integer)
+    RETURNS integer
     LANGUAGE sql IMMUTABLE STRICT
     AS $_$select $2;$_$;
 

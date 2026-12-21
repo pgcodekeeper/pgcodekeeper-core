@@ -38,13 +38,16 @@ CREATE TABLE public.test (
 	text character varying(20) NOT NULL
 );
 
-CREATE OR REPLACE FUNCTION public.test_fnc(arg character varying) RETURNS boolean
+CREATE OR REPLACE FUNCTION public.test_fnc(
+  arg character varying)
+    RETURNS boolean
     LANGUAGE plpgsql
     AS $$BEGIN
 RETURN true;
 END;$$;
 
-CREATE OR REPLACE FUNCTION public.trigger_fnc() RETURNS trigger
+CREATE OR REPLACE FUNCTION public.trigger_fnc()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$begin
 end;$$;

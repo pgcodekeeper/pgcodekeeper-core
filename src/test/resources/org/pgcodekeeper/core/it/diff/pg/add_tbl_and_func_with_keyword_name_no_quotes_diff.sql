@@ -2,7 +2,8 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION user is a dependency of COLUMN: public."user".c1
 
-CREATE OR REPLACE FUNCTION public."user"() RETURNS integer
+CREATE OR REPLACE FUNCTION public."user"()
+    RETURNS integer
     LANGUAGE plpgsql
     AS $$begin return 0; end;$$;
 

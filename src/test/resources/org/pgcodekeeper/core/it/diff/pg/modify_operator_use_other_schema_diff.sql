@@ -6,7 +6,10 @@ DROP OPERATOR public.||++(text, text);
 
 DROP FUNCTION tester.nonull_append_strings(text, text);
 
-CREATE OR REPLACE FUNCTION tester.nonull_append_strings(text, text) RETURNS text
+CREATE OR REPLACE FUNCTION tester.nonull_append_strings(
+  text,
+  text)
+    RETURNS text
     LANGUAGE sql IMMUTABLE
     AS $_$
     SELECT CASE WHEN $1 IS NULL THEN FALSE
