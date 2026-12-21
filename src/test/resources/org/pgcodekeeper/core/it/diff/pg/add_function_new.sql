@@ -50,3 +50,15 @@ CREATE FUNCTION public.gtsq_in(cstring) RETURNS gtsq
     AS '$libdir/tsearch2', $$'gtsq_in'$$
     LANGUAGE c STRICT;
 
+CREATE OR REPLACE FUNCTION public.get_employee_by_id(v_emp_id integer)
+RETURNS TABLE (emp_id integer, first_name text, last_name text, salary numeric)
+LANGUAGE plpgsql
+STABLE
+AS $$
+BEGIN
+    RETURN QUERY
+    SELECT id, first_name, last_name, salary
+    FROM employees
+    WHERE id = v_emp_id;
+END;
+$$;

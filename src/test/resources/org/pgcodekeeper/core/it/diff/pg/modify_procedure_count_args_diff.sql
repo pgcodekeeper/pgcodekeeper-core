@@ -2,7 +2,8 @@ SET search_path = pg_catalog;
 
 DROP PROCEDURE public.insert_data(a integer, b integer);
 
-CREATE OR REPLACE PROCEDURE public.insert_data(a integer)
+CREATE OR REPLACE PROCEDURE public.insert_data(
+  a integer)
     LANGUAGE sql
     AS $$
 INSERT INTO tbl VALUES (a);

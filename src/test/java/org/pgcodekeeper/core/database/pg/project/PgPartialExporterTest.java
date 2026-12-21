@@ -297,7 +297,7 @@ class PartialExportInfoImpl5 extends PartialExportInfo {
     @Override
     public Map<String, String> modifiedFiles() {
         Map<String, String> m = new HashMap<>(1);
-        m.put("SCHEMA/public/FUNCTION/fun1.sql", "a2a5c040544ebf26c6aacadcebe938f9");
+        m.put("SCHEMA/public/FUNCTION/fun1.sql", "93b94e71e7fae72418ab9bdad0df46e7");
         return m;
     }
 }

@@ -6,13 +6,17 @@ DROP FUNCTION public.f2(j text);
 
 DROP FUNCTION tester.f1(j text);
 
-CREATE OR REPLACE FUNCTION tester.f1(k text) RETURNS text
+CREATE OR REPLACE FUNCTION tester.f1(
+  k text)
+    RETURNS text
     LANGUAGE sql
     AS $$ SELECT 'oldtext'::text; $$;
 
 ALTER FUNCTION tester.f1(k text) OWNER TO shamsutdinov_lr;
 
-CREATE OR REPLACE FUNCTION public.f2(j text) RETURNS text
+CREATE OR REPLACE FUNCTION public.f2(
+  j text)
+    RETURNS text
     LANGUAGE sql
     AS $$ select tester.f1('newtext'::text); $$;
 

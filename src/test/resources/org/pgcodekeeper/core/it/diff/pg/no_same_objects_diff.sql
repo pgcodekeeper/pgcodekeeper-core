@@ -39,13 +39,16 @@ CREATE TEXT SEARCH DICTIONARY public.test_dictionary (
 CREATE TEXT SEARCH CONFIGURATION public.test_config (
 	PARSER = pg_catalog."default" );
 
-CREATE OR REPLACE FUNCTION public.test_fnc(arg character varying) RETURNS boolean
+CREATE OR REPLACE FUNCTION public.test_fnc(
+  arg character varying)
+    RETURNS boolean
     LANGUAGE plpgsql
     AS $$BEGIN
 RETURN true;
 END;$$;
 
-CREATE OR REPLACE FUNCTION public.trigger_fnc() RETURNS trigger
+CREATE OR REPLACE FUNCTION public.trigger_fnc()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$begin
 end;$$;

@@ -2,7 +2,8 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION testf is a dependency of COLUMN: public.t1.c1
 
-CREATE OR REPLACE FUNCTION public.testf() RETURNS integer
+CREATE OR REPLACE FUNCTION public.testf()
+    RETURNS integer
     LANGUAGE plpgsql
     AS $$begin return 0; end;$$;
 

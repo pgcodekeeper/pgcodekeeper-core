@@ -62,7 +62,8 @@ ALTER VIEW test.emp_view OWNER TO galiev_mr;
 
 -- DEPCY: This FUNCTION emp_stamp is a dependency of TRIGGER: test.emp.emp_stamp
 
-CREATE OR REPLACE FUNCTION test.emp_stamp() RETURNS trigger
+CREATE OR REPLACE FUNCTION test.emp_stamp()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
     BEGIN

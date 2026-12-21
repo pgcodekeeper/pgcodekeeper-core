@@ -2,7 +2,9 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION testfunction is a dependency of VIEW: public.v1
 
-CREATE OR REPLACE FUNCTION public.testfunction(uuid) RETURNS text
+CREATE OR REPLACE FUNCTION public.testfunction(
+  uuid)
+    RETURNS text
     LANGUAGE plpgsql
     AS $$
 BEGIN

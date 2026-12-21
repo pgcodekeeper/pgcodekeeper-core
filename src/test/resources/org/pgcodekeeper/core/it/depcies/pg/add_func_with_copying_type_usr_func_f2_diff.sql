@@ -2,7 +2,10 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION f1 is a dependency of FUNCTION: public.f2(anyarray)
 
-CREATE OR REPLACE FUNCTION public.f1(s anyarray, a anyarray) RETURNS SETOF anyarray
+CREATE OR REPLACE FUNCTION public.f1(
+  s anyarray,
+  a anyarray)
+    RETURNS SETOF anyarray
     LANGUAGE plpgsql IMMUTABLE
     AS $$
 BEGIN
@@ -10,7 +13,9 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.f2(a anyarray) RETURNS SETOF anyarray
+CREATE OR REPLACE FUNCTION public.f2(
+  a anyarray)
+    RETURNS SETOF anyarray
     LANGUAGE plpgsql IMMUTABLE
     AS $_$
 DECLARE

@@ -8,7 +8,8 @@ DROP FUNCTION public.test_table_trigger();
 
 CREATE SCHEMA another_triggers;
 
-CREATE OR REPLACE FUNCTION another_triggers.test_table_trigger_another() RETURNS trigger
+CREATE OR REPLACE FUNCTION another_triggers.test_table_trigger_another()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 begin

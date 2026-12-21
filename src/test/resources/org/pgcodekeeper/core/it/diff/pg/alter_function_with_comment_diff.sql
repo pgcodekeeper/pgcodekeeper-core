@@ -1,6 +1,8 @@
 SET search_path = pg_catalog;
 
-CREATE OR REPLACE FUNCTION public.functest1(a integer, b integer)
+CREATE OR REPLACE FUNCTION public.functest1(
+  a integer,
+  b integer)
     LANGUAGE "SQL"
     AS $_$SELECT $2$_$;
 

@@ -1,6 +1,10 @@
 SET search_path = pg_catalog;
 
-CREATE OR REPLACE FUNCTION public.afunction(text, text, numeric) RETURNS numeric
+CREATE OR REPLACE FUNCTION public.afunction(
+  text,
+  text,
+  numeric)
+    RETURNS numeric
     LANGUAGE plpgsql IMMUTABLE
     AS $_$
 DECLARE

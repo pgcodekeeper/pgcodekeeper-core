@@ -2,7 +2,9 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION f1 is a dependency of STATISTICS: second.s2
 
-CREATE OR REPLACE FUNCTION first.f1(f1 integer) RETURNS integer
+CREATE OR REPLACE FUNCTION first.f1(
+  f1 integer)
+    RETURNS integer
     LANGUAGE plpgsql IMMUTABLE
     AS $$
 BEGIN

@@ -68,7 +68,8 @@ $_$;
 
 DROP TABLE public.tbl_randomly_generated_part;
 
-CREATE OR REPLACE FUNCTION public.events_insert_trigger() RETURNS trigger
+CREATE OR REPLACE FUNCTION public.events_insert_trigger()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 BEGIN

@@ -94,7 +94,8 @@ CREATE VIEW public.v AS
     1 AS qwerty
    FROM public.tbl;
 
-CREATE OR REPLACE FUNCTION public.events_insert_trigger() RETURNS trigger
+CREATE OR REPLACE FUNCTION public.events_insert_trigger()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 BEGIN

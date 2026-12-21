@@ -60,25 +60,30 @@ CREATE FOREIGN TABLE public.test_ft (
 )
 SERVER myserver;
 
-CREATE OR REPLACE FUNCTION public.test_fnc(arg character varying) RETURNS boolean
+CREATE OR REPLACE FUNCTION public.test_fnc(
+  arg character varying)
+    RETURNS boolean
     LANGUAGE plpgsql
     AS $$BEGIN
 RETURN true;
 END;$$;
 
-CREATE OR REPLACE FUNCTION public.trigger_fnc() RETURNS trigger
+CREATE OR REPLACE FUNCTION public.trigger_fnc()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$begin
 end;$$;
 
-CREATE OR REPLACE FUNCTION public.proc1() RETURNS event_trigger
+CREATE OR REPLACE FUNCTION public.proc1()
+    RETURNS event_trigger
     LANGUAGE plpgsql
     AS $$
 BEGIN
 END;
 $$;
 
-CREATE OR REPLACE PROCEDURE public.test_proc(arg integer)
+CREATE OR REPLACE PROCEDURE public.test_proc(
+  arg integer)
     LANGUAGE "SQL"
     AS $$ $$;
 

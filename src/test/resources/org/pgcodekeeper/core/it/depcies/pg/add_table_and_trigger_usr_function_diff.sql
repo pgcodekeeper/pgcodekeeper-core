@@ -1,6 +1,7 @@
 SET search_path = pg_catalog;
 
-CREATE OR REPLACE FUNCTION test.emp_stamp() RETURNS trigger
+CREATE OR REPLACE FUNCTION test.emp_stamp()
+    RETURNS trigger
     LANGUAGE plpgsql
     AS $$
     BEGIN

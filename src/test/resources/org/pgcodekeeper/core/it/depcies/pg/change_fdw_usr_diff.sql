@@ -2,13 +2,20 @@ SET search_path = pg_catalog;
 
 -- DEPCY: This FUNCTION my_fdw_conninfo is a dependency of TABLE: public.test_ft
 
-CREATE OR REPLACE FUNCTION public.my_fdw_conninfo(oid, oid, internal) RETURNS void
+CREATE OR REPLACE FUNCTION public.my_fdw_conninfo(
+  oid,
+  oid,
+  internal)
+    RETURNS void
     LANGUAGE plpgsql
     AS $$ begin return; end; $$;
 
 -- DEPCY: This FUNCTION fdw_test_validator is a dependency of TABLE: public.test_ft
 
-CREATE OR REPLACE FUNCTION public.fdw_test_validator(text[], oid) RETURNS void
+CREATE OR REPLACE FUNCTION public.fdw_test_validator(
+  text[],
+  oid)
+    RETURNS void
     LANGUAGE plpgsql
     AS $$ begin return; end; $$;
 
@@ -16,7 +23,8 @@ ALTER FUNCTION public.fdw_test_validator(text[], oid) OWNER TO khazieva_gr;
 
 -- DEPCY: This FUNCTION handler_func is a dependency of TABLE: public.test_ft
 
-CREATE OR REPLACE FUNCTION public.handler_func() RETURNS fdw_handler
+CREATE OR REPLACE FUNCTION public.handler_func()
+    RETURNS fdw_handler
     LANGUAGE c STRICT
     AS null;
 

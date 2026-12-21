@@ -83,9 +83,10 @@ public final class PgCreateFunction extends PgParserAbstract {
                 String type = getTypeName(ret_col.data_type());
                 addTypeDepcy(ret_col.data_type(), function);
                 function.addReturnsColumn(ret_col.identifier().getText(), type);
-                sb.append(PgDiffUtils.getQuotedName(columnName)).append(" ").append(type).append(", ");
+                sb.append(PgDiffUtils.getQuotedName(columnName)).append(" ").append(type)
+                    .append(IFunction.RETURNS_TABLE_DELIMITER);
             }
-            sb.setLength(sb.length() - 2);
+            sb.setLength(sb.length() - IFunction.RETURNS_TABLE_DELIMITER.length());
             function.setReturns("TABLE(" + sb + ")");
         } else if (ctx.rettype_data != null) {
             function.setReturns(getTypeName(ctx.rettype_data));

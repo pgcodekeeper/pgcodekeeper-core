@@ -12,13 +12,19 @@ CREATE SEQUENCE public.s1
 
 -- DEPCY: This FUNCTION f1 is a dependency of COLUMN: public.t0.c2
 
-CREATE OR REPLACE FUNCTION public.f1(p1 text, p2 integer) RETURNS integer
+CREATE OR REPLACE FUNCTION public.f1(
+  p1 text,
+  p2 integer)
+    RETURNS integer
     LANGUAGE sql
     AS $_$ select $2 LIMIT 1 $_$;
 
 -- DEPCY: This FUNCTION f2 is a dependency of COLUMN: public.t0.c3
 
-CREATE OR REPLACE FUNCTION public.f2(s integer, k integer = 43) RETURNS integer
+CREATE OR REPLACE FUNCTION public.f2(
+  s integer,
+  k integer = 43)
+    RETURNS integer
     LANGUAGE sql
     AS $_$ SELECT $2 ; $_$;
 
